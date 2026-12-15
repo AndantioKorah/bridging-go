@@ -1,0 +1,46 @@
+# =============================================================================
+# bridging-go.service — "KARTU PETUNJUK" untuk systemd
+# -----------------------------------------------------------------------------
+# systemd adalah pengatur layanan di Linux. File ini memberi tahu systemd:
+#   - program apa yang dijalankan
+#   - dijalankan sebagai user siapa
+#   - kalau program mati/crash, nyalakan lagi otomatis
+#   - nyalakan otomatis setiap kali server restart
+#
+# Lokasi file ini di server:  /etc/systemd/system/bridging-go.service
+# =============================================================================
+
+[Unit]
+Description=Bridging TTE (versi Go)
+# Tunggu jaringan & database siap sebelum aplikasi dinyalakan
+After=network.target mysql.service mariadb.service
+
+[Service]
+Type=simple
+
+# Dijalankan sebagai user www-data (user yang sama dengan Nginx/PHP),
+# BUKAN root, supaya lebih aman.
+User=www-data
+Group=www-data
+
+# Folder aplikasi dan perintah untuk menjalankannya
+WorkingDirectory=/opt/bridging-go
+ExecStart=/opt/bridging-go/bridging-go -env /opt/bridging-go/.env
+
+# Kalau aplikasi berhenti karena error, tunggu 3 detik lalu nyalakan lagi
+Restart=always
+RestartSec=3
+
+# Saat diminta berhenti, beri waktu 70 detik untuk menyelesaikan request
+# yang sedang berjalan (batas waktu ke server TTE = 50 detik)
+TimeoutStopSec=70
+
+# --- Pengamanan tambahan dari systemd (tidak mengubah perilaku aplikasi) ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+# Nyalakan otomatis saat server booting
+WantedBy=multi-user.target

@@ -1,0 +1,160 @@
+{
+    "php_version": "8.3.6",
+    "json_cases": [
+        {
+            "body": "{\"url\":\"103.178.15.54/api/v2/sign/pdf\",\"method\":\"POST\",\"username\":\"esign\",\"password\":\"qwerty\",\"data\":{\"nik\":\"7171\",\"passphrase\":\"a/b\\\\c\\\"d\",\"file\":[\"JVBERi0xLjQK/+==\"],\"signatureProperties\":[{\"tampilan\":\"VISIBLE\",\"page\":1,\"originX\":12.5,\"originY\":0.0,\"width\":100.0,\"location\":\"Manado\",\"reason\":\"Persetujuan Cuti é ü 😀\"}]}}",
+            "request_json": "{\"nik\":\"7171\",\"passphrase\":\"a/b\\\\c\\\"d\",\"file\":[\"JVBERi0xLjQK/+==\"],\"signatureProperties\":[{\"tampilan\":\"VISIBLE\",\"page\":1,\"originX\":12.5,\"originY\":0,\"width\":100,\"location\":\"Manado\",\"reason\":\"Persetujuan Cuti \\u00e9 \\u00fc \\ud83d\\ude00\"}]}",
+            "url": "103.178.15.54/api/v2/sign/pdf"
+        },
+        {
+            "body": "{\"data\":{}}",
+            "request_json": "[]",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":[]}",
+            "request_json": "[]",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":{\"0\":\"a\",\"1\":\"b\"}}",
+            "request_json": "[\"a\",\"b\"]",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":{\"1\":\"a\",\"0\":\"b\"}}",
+            "request_json": "{\"1\":\"a\",\"0\":\"b\"}",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":{\"05\":\"x\",\"5\":\"y\",\"-3\":\"z\"}}",
+            "request_json": "{\"05\":\"x\",\"5\":\"y\",\"-3\":\"z\"}",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":{\"a\":1,\"a\":2,\"b\":3}}",
+            "request_json": "{\"a\":2,\"b\":3}",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":[1.0,1.5,-0.0,1e25,0.0001,0.00001,123456789012345678,9223372036854775808,1e15,1e17,1.25e-7,3.14159265358979]}",
+            "request_json": "[1,1.5,-0,1.0e+25,0.0001,1.0e-5,123456789012345678,9.223372036854776e+18,1000000000000000,1.0e+17,1.25e-7,3.14159265358979]",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":[true,false,null,\"<script>&amp;\\u0001\\t\\n\"]}",
+            "request_json": "[true,false,null,\"<script>&amp;\\u0001\\t\\n\"]",
+            "url": ""
+        },
+        {
+            "body": "{\"data\":\"plain string with / slash\"}",
+            "request_json": "\"plain string with / slash\"",
+            "url": ""
+        },
+        {
+            "body": "{\"url\":\"x\"}",
+            "request_json": "null",
+            "url": "x"
+        },
+        {
+            "body": "   {\"data\":{\"k\":\"v\"}}   ",
+            "request_json": "{\"k\":\"v\"}",
+            "url": ""
+        },
+        {
+            "body": "ini bukan json",
+            "request_json": "null",
+            "url": ""
+        },
+        {
+            "body": "\"string saja\"",
+            "request_json": "null",
+            "url": ""
+        }
+    ],
+    "form_cases": [
+        {
+            "body": "url=103.178.15.54%2Fapi%2Fv2%2Fsign%2Fpdf&method=POST&username=esign&password=qwerty&data%5Bnik%5D=7171&data%5Bpassphrase%5D=rahasia",
+            "request_json": "{\"nik\":\"7171\",\"passphrase\":\"rahasia\"}",
+            "all_params": "{\"url\":\"103.178.15.54/api/v2/sign/pdf\",\"method\":\"POST\",\"username\":\"esign\",\"password\":\"qwerty\",\"data\":{\"nik\":\"7171\",\"passphrase\":\"rahasia\"}}"
+        },
+        {
+            "body": "data[file][]=a&data[file][]=b&data[file][5]=c&data[file][]=d",
+            "request_json": "{\"file\":{\"0\":\"a\",\"1\":\"b\",\"5\":\"c\",\"6\":\"d\"}}",
+            "all_params": "{\"data\":{\"file\":{\"0\":\"a\",\"1\":\"b\",\"5\":\"c\",\"6\":\"d\"}}}"
+        },
+        {
+            "body": "data[a][b][c]=deep&data[a][x]=y",
+            "request_json": "{\"a\":{\"b\":{\"c\":\"deep\"},\"x\":\"y\"}}",
+            "all_params": "{\"data\":{\"a\":{\"b\":{\"c\":\"deep\"},\"x\":\"y\"}}}"
+        },
+        {
+            "body": "my.field=1&my field=2&data[x.y]=3",
+            "request_json": "{\"x.y\":\"3\"}",
+            "all_params": "{\"my_field\":\"2\",\"data\":{\"x.y\":\"3\"}}"
+        },
+        {
+            "body": "data[0]=p&data[1]=q",
+            "request_json": "[\"p\",\"q\"]",
+            "all_params": "{\"data\":[\"p\",\"q\"]}"
+        },
+        {
+            "body": "data=scalar&data[k]=v",
+            "request_json": "{\"k\":\"v\"}",
+            "all_params": "{\"data\":{\"k\":\"v\"}}"
+        },
+        {
+            "body": "data[k]=v&data=scalar",
+            "request_json": "\"scalar\"",
+            "all_params": "{\"data\":\"scalar\"}"
+        },
+        {
+            "body": "data[unclosed=1",
+            "request_json": "null",
+            "all_params": "{\"data_unclosed\":\"1\"}"
+        },
+        {
+            "body": "data[a]b=1",
+            "request_json": "{\"a\":\"1\"}",
+            "all_params": "{\"data\":{\"a\":\"1\"}}"
+        }
+    ],
+    "response_cases": [
+        {
+            "response": "{\"status\":true,\"file\":[\"JVBERi0x/+==\"],\"message\":\"Berhasil é\"}",
+            "encoded_once": "\"{\\\"status\\\":true,\\\"file\\\":[\\\"JVBERi0x\\/+==\\\"],\\\"message\\\":\\\"Berhasil \\u00e9\\\"}\"",
+            "encoded_twice": "\"\\\"{\\\\\\\"status\\\\\\\":true,\\\\\\\"file\\\\\\\":[\\\\\\\"JVBERi0x\\\\\\/+==\\\\\\\"],\\\\\\\"message\\\\\\\":\\\\\\\"Berhasil \\\\u00e9\\\\\\\"}\\\"\"",
+            "reencoded": "{\"status\":true,\"file\":[\"JVBERi0x\\/+==\"],\"message\":\"Berhasil é\"}"
+        },
+        {
+            "response": "{\"error\":\"Unauthorized\",\"status_code\":401}",
+            "encoded_once": "\"{\\\"error\\\":\\\"Unauthorized\\\",\\\"status_code\\\":401}\"",
+            "encoded_twice": "\"\\\"{\\\\\\\"error\\\\\\\":\\\\\\\"Unauthorized\\\\\\\",\\\\\\\"status_code\\\\\\\":401}\\\"\"",
+            "reencoded": "{\"error\":\"Unauthorized\",\"status_code\":401}"
+        },
+        {
+            "response": "Failed to connect to 103.178.15.54 port 80 after 3 ms: Connection refused",
+            "encoded_once": "\"Failed to connect to 103.178.15.54 port 80 after 3 ms: Connection refused\"",
+            "encoded_twice": "\"\\\"Failed to connect to 103.178.15.54 port 80 after 3 ms: Connection refused\\\"\"",
+            "reencoded": "null"
+        },
+        {
+            "response": "teks\tdengan\nbaris\r\nbaru dan \"kutip\" \\ / 😀",
+            "encoded_once": "\"teks\\tdengan\\nbaris\\r\\nbaru dan \\\"kutip\\\" \\\\ \\/ \\ud83d\\ude00\"",
+            "encoded_twice": "\"\\\"teks\\\\tdengan\\\\nbaris\\\\r\\\\nbaru dan \\\\\\\"kutip\\\\\\\" \\\\\\\\ \\\\\\/ \\\\ud83d\\\\ude00\\\"\"",
+            "reencoded": "null"
+        },
+        {
+            "response": "",
+            "encoded_once": "\"\"",
+            "encoded_twice": "\"\\\"\\\"\"",
+            "reencoded": "null"
+        },
+        {
+            "response_base64": "//4=",
+            "encoded_once": "false",
+            "encoded_twice": "false",
+            "reencoded": "null"
+        }
+    ]
+}
